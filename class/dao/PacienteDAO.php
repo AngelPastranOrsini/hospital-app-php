@@ -12,14 +12,17 @@ class PacienteDAO {
     }
 
     public function insert(Paciente $p): int {
-        $sql = "INSERT INTO {$this->table} (nombre, apellidos, dni, fecha_nacimiento, email, delegacion_id)
-                VALUES (:nombre, :apellidos, :dni, :fecha_nacimiento, :email, :delegacion_id)";
+        $sql = "INSERT INTO pacientes
+            (nombre, apellidos, dni, fecha_nacimiento, email, foto, delegacion_id)
+            VALUES
+            (:nombre, :apellidos, :dni, :fecha_nacimiento, :email, :foto, :delegacion_id)";
         $params = [
             ':nombre' => $p->getNombre(),
             ':apellidos' => $p->getApellidos(),
             ':dni' => $p->getDni(),
             ':fecha_nacimiento' => $p->getFechaNacimiento(),
             ':email' => $p->getEmail(),
+            ':foto' => $p->getFoto(),
             ':delegacion_id' => $p->getDelegacionId(),
         ];
         $this->db->ejecutarNonQuery($sql, $params);
@@ -28,13 +31,23 @@ class PacienteDAO {
 
     public function update(Paciente $p): bool {
         if (!$p->getId()) throw new InvalidFieldException("ID requerido para actualizar");
-        $sql = "UPDATE {$this->table} SET nombre=:nombre, apellidos=:apellidos, dni=:dni, fecha_nacimiento=:fecha_nacimiento, email=:email, delegacion_id=:delegacion_id WHERE id=:id";
+        $sql = "UPDATE {$this->table}
+            SET
+            nombre=:nombre,
+            apellidos=:apellidos,
+            dni=:dni,
+            fecha_nacimiento=:fecha_nacimiento,
+            email=:email,
+            foto=:foto,
+            delegacion_id=:delegacion_id
+            WHERE id=:id";
         $params = [
             ':nombre' => $p->getNombre(),
             ':apellidos' => $p->getApellidos(),
             ':dni' => $p->getDni(),
             ':fecha_nacimiento' => $p->getFechaNacimiento(),
             ':email' => $p->getEmail(),
+            ':foto' => $p->getFoto(),
             ':delegacion_id' => $p->getDelegacionId(),
             ':id' => $p->getId()
         ];
@@ -60,4 +73,26 @@ class PacienteDAO {
         foreach ($rows as $r) $res[] = Paciente::fromArray($r);
         return $res;
     }
-}
+public function buscar($texto){
+
+    $sql = "
+        SELECT * FROM pacientes
+        WHERE nombre LIKE :nombre
+        OR dni LIKE :dni
+    ";
+
+    $rows = $this->db->ejecutarConsulta($sql, [
+        ':nombre' => "%$texto%",
+        ':dni' => "%$texto%"
+    ]);
+
+    $res = [];
+
+    foreach($rows as $r){
+
+        $res[] = Paciente::fromArray($r);
+
+    }
+
+    return $res;
+}}

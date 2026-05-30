@@ -8,6 +8,7 @@ class Paciente extends Entidad {
     private $id;
     private $nombre;
     private $apellidos;
+    private $foto;
     private $dni;
     private $fecha_nacimiento;
     private $email;
@@ -32,7 +33,13 @@ class Paciente extends Entidad {
         if (strlen($n) > 100) throw new InvalidFieldException("Nombre demasiado largo");
         $this->nombre = $n;
     }
+    public function getFoto() {
+    return $this->foto;
+}
 
+public function setFoto($foto) {
+    $this->foto = $foto;
+}
     public function getApellidos(): string { return $this->apellidos; }
     public function setApellidos(string $a): void {
         $this->apellidos = trim($a);
@@ -40,9 +47,15 @@ class Paciente extends Entidad {
 
     public function getDni(): string { return $this->dni; }
     public function setDni(string $d): void {
-        if (!validarDNI($d)) throw new InvalidDniException("DNI inválido: $d");
-        $this->dni = strtoupper($d);
+
+    $d = strtoupper(trim($d));
+
+    if($d == ''){
+        throw new InvalidDniException("DNI vacío");
     }
+
+    $this->dni = $d;
+}
 
     public function getFechaNacimiento(): ?string { return $this->fecha_nacimiento ?? null; }
     public function setFechaNacimiento(string $f): void {
@@ -67,6 +80,7 @@ class Paciente extends Entidad {
             'dni' => $this->getDni(),
             'fecha_nacimiento' => $this->getFechaNacimiento(),
             'email' => $this->getEmail(),
+            'foto' => $this->getFoto(),
             'delegacion_id' => $this->getDelegacionId()
         ];
     }
@@ -79,7 +93,11 @@ class Paciente extends Entidad {
         if (!empty($data['dni'])) $p->setDni($data['dni']);
         if (!empty($data['fecha_nacimiento'])) $p->setFechaNacimiento($data['fecha_nacimiento']);
         if (isset($data['email'])) $p->setEmail($data['email']);
+        if (isset($data['foto'])) $p->setFoto($data['foto']);
         if (isset($data['delegacion_id'])) $p->setDelegacionId($data['delegacion_id']);
-        return $p;
+return $p;}
+public static function getNombreTabla(): string {
+return 'pacientes';
+        }
     }
-}
+

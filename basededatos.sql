@@ -15,6 +15,7 @@ CREATE TABLE pacientes (
   dni VARCHAR(10) UNIQUE,
   fecha_nacimiento DATE DEFAULT NULL,
   email VARCHAR(255) DEFAULT NULL,
+  foto VARCHAR(255) DEFAULT NULL,
   delegacion_id INT DEFAULT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (delegacion_id) REFERENCES delegacion(id) ON DELETE SET NULL

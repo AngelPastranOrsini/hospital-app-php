@@ -1,9 +1,10 @@
 <?php
 
-// PARÁMETROS CONEXIÓN DB
-const DB_HOST = "localhost";
+const DB_HOST = "127.0.0.1";
+const DB_PORT = "3306";
+
 const DB_USER = "root";
 const DB_PASSWORD = "";
+
 const DB_NAME = "fp_programacion";
-const DB_CHARSET = "utf8";
-const DB_LOG_FILE = __DIR__."/../log/db.log";
+const DB_CHARSET = "utf8mb4";
